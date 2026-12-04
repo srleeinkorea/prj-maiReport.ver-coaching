@@ -156,3 +156,21 @@ Date,Path,Title,Event,Session,Browser,System,Referrer,Referrer scheme,Screen siz
 2026-11-18T06:40:35Z,dwell/one-page,5,1,2ee84e7f53af4b99-9e061f6aed87e112,Chrome 157,Windows 10,,o,"1646,0,1",KR
 2026-11-18T06:41:26Z,dwell/one-page,5,1,2ee84e7f53af4b99-9e061f6aed87e112,Chrome 157,Windows 10,,o,"1646,0,1",KR
 2026-11-18T06:48:52Z,dwell/one-page,5,1,2ee84e7f53af4b99-9e061f6aed87e112,Chrome 157,Windows 10,,o,"1646,0,1",KR
+2026-12-03T02:21:43Z,/diet,식이 데이터 흐름도,0,c5a40bf0d93642e1-b9c01783b028b626,Safari 26.6,macOS 10.15,,o,"2240,0,1",KR
+2026-12-03T02:21:43Z,visit/new,처음,1,c5a40bf0d93642e1-b9c01783b028b626,Safari 26.6,macOS 10.15,,o,"2240,0,1",KR
+2026-12-03T02:22:15Z,dwell/diet,62,1,c5a40bf0d93642e1-b9c01783b028b626,Safari 26.6,macOS 10.15,,o,"2240,0,1",KR
+2026-12-03T02:22:15Z,/one-page,원페이지 요약,0,c5a40bf0d93642e1-b9c01783b028b626,Safari 26.6,macOS 10.15,,o,"2240,0,1",KR
+2026-12-03T02:23:00Z,dwell/one-page,5,1,c5a40bf0d93642e1-b9c01783b028b626,Safari 26.6,macOS 10.15,,o,"2240,0,1",KR
+2026-12-03T03:00:33Z,dwell/one-page,5,1,c5a40bf0d93642e1-b9c01783b028b626,Safari 26.6,macOS 10.15,,o,"2240,0,1",KR
+2026-12-03T03:00:51Z,dwell/one-page,5,1,c5a40bf0d93642e1-b9c01783b028b626,Safari 26.6,macOS 10.15,,o,"2240,0,1",KR
+2026-12-03T09:01:12Z,dwell/one-page,5,1,c5a40bf0d93642e1-b9c01783b028b626,Safari 26.6,macOS 10.15,,o,"2240,0,1",KR
+2026-12-03T09:15:58Z,dwell/one-page,5,1,c5a40bf0d93642e1-b9c01783b028b626,Safari 26.6,macOS 10.15,,o,"2240,0,1",KR
+2026-12-04T00:30:32Z,/one-page,원페이지 요약,0,4238c492c514a44-80db8f60b2be39c0,Safari 26.6,macOS 10.15,,o,"2240,0,1",KR
+2026-12-04T00:30:32Z,visit/return,531055ad96f5|2026-10-14,1,4238c492c514a44-80db8f60b2be39c0,Safari 26.6,macOS 10.15,,o,"2240,0,1",KR
+2026-12-04T00:30:49Z,dwell/one-page,5,1,4238c492c514a44-80db8f60b2be39c0,Safari 26.6,macOS 10.15,,o,"2240,0,1",KR
+2026-12-04T00:30:51Z,dwell/one-page,5,1,4238c492c514a44-80db8f60b2be39c0,Safari 26.6,macOS 10.15,,o,"2240,0,1",KR
+2026-12-04T00:30:53Z,dwell/one-page,5,1,4238c492c514a44-80db8f60b2be39c0,Safari 26.6,macOS 10.15,,o,"2240,0,1",KR
+2026-12-04T00:31:03Z,dwell/one-page,5,1,4238c492c514a44-80db8f60b2be39c0,Safari 26.6,macOS 10.15,,o,"2240,0,1",KR
+2026-12-04T00:33:37Z,dwell/one-page,5,1,4238c492c514a44-80db8f60b2be39c0,Safari 26.6,macOS 10.15,,o,"2240,0,1",KR
+2026-12-04T01:40:59Z,dwell/one-page,5,1,4238c492c514a44-80db8f60b2be39c0,Safari 26.6,macOS 10.15,,o,"2240,0,1",KR
+2026-12-04T02:09:36Z,dwell/one-page,5,1,4238c492c514a44-80db8f60b2be39c0,Safari 26.6,macOS 10.15,,o,"2240,0,1",KR
