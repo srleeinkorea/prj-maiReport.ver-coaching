@@ -174,3 +174,11 @@ Date,Path,Title,Event,Session,Browser,System,Referrer,Referrer scheme,Screen siz
 2026-12-04T00:33:37Z,dwell/one-page,5,1,4238c492c514a44-80db8f60b2be39c0,Safari 26.6,macOS 10.15,,o,"2240,0,1",KR
 2026-12-04T01:40:59Z,dwell/one-page,5,1,4238c492c514a44-80db8f60b2be39c0,Safari 26.6,macOS 10.15,,o,"2240,0,1",KR
 2026-12-04T02:09:36Z,dwell/one-page,5,1,4238c492c514a44-80db8f60b2be39c0,Safari 26.6,macOS 10.15,,o,"2240,0,1",KR
+2026-12-05T06:12:28Z,visit/new,처음,1,3e20517444cf4c60-b3c6fd0991ff68f6,Chrome 158,macOS 10.15,,o,"2240,0,1",KR
+2026-12-05T06:12:28Z,/diet,식이 데이터 흐름도,0,3e20517444cf4c60-b3c6fd0991ff68f6,Chrome 158,macOS 10.15,,o,"2240,0,1",KR
+2026-12-05T06:12:31Z,dwell/diet,62,1,3e20517444cf4c60-b3c6fd0991ff68f6,Chrome 158,macOS 10.15,,o,"2240,0,1",KR
+2026-12-05T06:12:31Z,/one-page,원페이지 요약,0,3e20517444cf4c60-b3c6fd0991ff68f6,Chrome 158,macOS 10.15,,o,"2240,0,1",KR
+2026-12-05T06:13:28Z,/one-page,원페이지 요약,0,4319805c2d6f4675-b7d6f8d8b635b736,Chrome 156,macOS 10.15,,o,"2240,0,1",KR
+2026-12-05T06:13:28Z,visit/new,처음,1,4319805c2d6f4675-b7d6f8d8b635b736,Chrome 156,macOS 10.15,,o,"2240,0,1",KR
+2026-12-05T06:13:28Z,dwell/one-page,5,1,4319805c2d6f4675-b7d6f8d8b635b736,Chrome 156,macOS 10.15,,o,"2240,0,1",KR
+2026-12-05T06:13:33Z,dwell/one-page,5,1,4319805c2d6f4675-b7d6f8d8b635b736,Chrome 156,macOS 10.15,,o,"2240,0,1",KR
