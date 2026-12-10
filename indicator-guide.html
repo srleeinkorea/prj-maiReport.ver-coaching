@@ -138,5 +138,53 @@ function mwRender(){const it=mwItems(),dev=inputMode==='device';
  strip.innerHTML=html;if(side)side.innerHTML=html+'<p class="mw-src" style="grid-column:1/-1">정훈샘 전달 v3_sim_meal_wake.json(2026-12-10). 기상은 생성기의 의도값이며, 점수 계산에는 수면 기록에서 만든 기상 시각을 씁니다.</p>'}
 const _ra=renderAll;renderAll=function(){_ra();mwRender()};mwRender();
 }</script>
+<style>
+.mwr-card{margin-top:14px}.mwr-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px}@media(max-width:900px){.mwr-grid{grid-template-columns:1fr}}
+.mwr-map{position:relative;height:200px;margin-top:8px}.mwr-map svg{position:absolute;inset:0;width:100%;height:100%}
+.mwr-lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin-top:6px}.mwr-lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.mwr-row{margin-bottom:11px}.mwr-row .t{display:flex;justify-content:space-between;gap:8px;font-size:13px}.mwr-row .t span:last-child{white-space:nowrap;font-weight:750}
+.mwr-meter{height:8px;background:#edf2ef;border-radius:4px;overflow:hidden;margin-top:4px}.mwr-meter b{display:block;height:100%;background:#176b4b}
+.mwr-sub{color:var(--muted);font-size:12px;line-height:1.6;margin:10px 0 8px}.mwr-warn{color:#a8661d;font-weight:700}
+</style>
+<script>{
+const MW=JSON.parse(document.getElementById('mealWakeData').textContent),MN={breakfast:'아침',lunch:'점심',dinner:'저녁'};
+const tm=t=>t?+t.slice(0,2)+ +t.slice(3)/60:null,hm=h=>{h=(h+24)%24;const H=Math.floor(h),M=Math.round((h-H)*60);return String(H).padStart(2,'0')+':'+String(M).padStart(2,'0')};
+const bfS=g=>g<=3?1:g>=5.5?0:1-(g-3)/2.5,diS=h=>h<=19?1:h>=21?0:1-(h-19)/2;
+const C={ink:'#16231e',mute:'#68756f',line:'#dce5df',sleep:'#e6eff6',meal:'#176b4b',walk:'#477fae',amber:'#d18b31'};
+function card(){let c=document.getElementById('mwReview');if(c)return c;c=document.createElement('article');c.id='mwReview';c.className='card mwr-card';
+ c.innerHTML=`<div class="chart-section-head"><div><h3>식사·기상 시각 검토</h3><div class="sub">정훈샘 전달 v3_sim_meal_wake.json 기준. 식사는 30분으로 가정하고, 식사 시작부터 끝난 뒤 60분까지를 식후 걷기 확인 구간으로 표시합니다.</div></div><span class="date-badge" id="mwrDate"></span></div>
+ <div class="mwr-grid"><div><div class="mwr-map"><svg id="mwrSvg" role="img" aria-label="하루 시간표"></svg></div>
+ <div class="mwr-lg"><span><i style="background:#e6eff6"></i>수면</span><span><i style="background:#176b4b"></i>식사</span><span><i style="background:#477fae;opacity:.25"></i>식후 걷기 확인 구간</span><span><i style="background:#477fae"></i>의도한 식후 걷기</span><span><i style="background:#d18b31"></i>저녁 0점 기준(21시)</span></div></div>
+ <div id="mwrCalc"></div></div>`;
+ const f=document.querySelector('#review .footer-note');f?f.before(c):document.getElementById('review').append(c);
+ new ResizeObserver(()=>draw()).observe(c.querySelector('svg'));return c}
+function cur(){const row=profile.daily[selected],r=(MW[profile.id]||{})[row.date];if(!r)return null;const[w,b,l,d,k]=r;
+ return{row,wake:tm(w),bf:tm(b),lu:tm(l),di:tm(d),walk:k?{meal:k[0],s:tm(k[1]),m:k[2]}:null,sleep:row.activity.sleep_minutes/60}}
+function draw(){const s0=document.getElementById('mwrSvg'),d=cur();if(!s0||!d)return;const dev=inputMode==='device',w=s0.clientWidth,H=s0.clientHeight,L=w<520?8:48,R=w-10,x=h=>L+(R-L)*Math.min(24,Math.max(0,h))/24,lane=(y,t)=>w<520?'':`<text x="0" y="${y+15}" font-size="12" fill="${C.mute}">${t}</text>`;
+ let s='';for(let h=0;h<=24;h+=w<520?6:3)s+=`<line x1="${x(h)}" x2="${x(h)}" y1="16" y2="${H-22}" stroke="${C.line}"/><text x="${x(h)}" y="${H-5}" font-size="11" text-anchor="middle" fill="${C.mute}">${h}시</text>`;
+ const sb=d.wake-d.sleep;s+=lane(26,'수면')+`<rect x="${x(Math.max(0,sb))}" y="26" width="${x(d.wake)-x(Math.max(0,sb))}" height="20" rx="4" fill="${C.sleep}"/>`;if(sb<0)s+=`<rect x="${x(24+sb)}" y="26" width="${x(24)-x(24+sb)}" height="20" rx="4" fill="${C.sleep}"/>`;
+ s+=`<line x1="${x(d.wake)}" x2="${x(d.wake)}" y1="20" y2="${H-22}" stroke="${C.ink}" stroke-dasharray="3 3"/><text x="${x(d.wake)+4}" y="18" font-size="11" fill="${C.ink}">기상 ${hm(d.wake)}</text>`;
+ s+=`<line x1="${x(21)}" x2="${x(21)}" y1="56" y2="${H-22}" stroke="${C.amber}" stroke-width="2"/>`+lane(70,'식사')+lane(110,'걷기');
+ [['아침',d.bf],['점심',d.lu],['저녁',d.di]].forEach(([n,t],k)=>{if(t==null)return;if(!dev)s+=`<rect x="${x(t)}" y="110" width="${x(t+1.5)-x(t)}" height="24" fill="${C.walk}" opacity=".18"/>`;
+  s+=`<rect x="${x(t)}" y="70" width="${Math.max(6,x(t+.5)-x(t))}" height="20" rx="4" fill="${dev?C.line:C.meal}"/><text x="${x(t)}" y="${k%2?104:64}" font-size="11" fill="${C.ink}">${n} ${dev?'미입력':hm(t)}</text>`});
+ if(d.walk)s+=`<rect x="${x(d.walk.s)}" y="110" width="${Math.max(5,x(d.walk.s+d.walk.m/60)-x(d.walk.s))}" height="24" rx="4" fill="${C.walk}"/><text x="${x(d.walk.s)}" y="150" font-size="11" fill="${C.walk}">${MN[d.walk.meal]} 뒤 ${d.walk.m}분 (의도)</text>`;
+ s0.innerHTML=s}
+const bar=(l,v,t)=>`<div class="mwr-row"><div class="t"><span>${l}</span><span>${t}</span></div><div class="mwr-meter"><b style="width:${v==null?0:Math.round(v*100)}%"></b></div></div>`;
+function mwrRender(){card();const d=cur(),out=document.getElementById('mwrCalc');document.getElementById('mwrDate').textContent=fullDate(profile.daily[selected].date);
+ if(!d){out.innerHTML='<div class="mwr-sub">이 날짜는 전달받은 식사·기상 시각이 없습니다.</div>';draw();return}
+ const dev=inputMode==='device',g=d.bf==null?null:d.bf-d.wake,a=g==null?null:bfS(g),b=diS(d.di),ps=[a,b].filter(v=>v!=null),T=ps.reduce((p,q)=>p+q,0)/ps.length;
+ const i1=resultOf(d.row,'I1'),i2=resultOf(d.row,'I2'),D=i1&&i1.domains?i1.domains.diet:null,fam=i2&&i2.family_scores&&i2.family_scores.meal,mw=fam?fam[0]:null;
+ const aT=d.bf==null?'아침 거름 · 평균에서 제외':g<0?`${Math.round(-g*60)}분 기상 전 → 만점 처리`:`${Math.round(g*60)}분 → ${Math.round(a*100)}점`;
+ const flags=[];if(!dev&&g!=null&&g<0)flags.push('기상 전에 먹은 아침(간격 마이너스)이 만점으로 계산됩니다.');if(!dev&&d.di>=21)flags.push('저녁이 9시 이후라 저녁 점수가 0점입니다.');if(!dev&&mw!=null&&(mw>=25)!==!!d.walk)flags.push(d.walk?'식후 걷기를 넣었지만 V3 판정은 0점입니다(10분 연속 1분 60걸음 조건 미충족).':'식후 걷기를 넣지 않았는데 V3가 25점으로 판정했습니다.');
+ out.innerHTML=`<div class="mwr-sub" style="margin-top:0">몸잠밥 v0.48 · 식사 시각 점수(T) — 이 페이지에서 다시 계산</div>
+ ${dev?bar('식사 시각 점수',null,'<span class="unk">확인 불가 · 기기 데이터만</span>'):bar('기상 → 아침 간격 (3시간 이내 만점, 5.5시간부터 0)',a==null&&g!=null?1:a,aT)+bar(`저녁 ${hm(d.di)} (19시까지 만점, 21시부터 0)`,b,Math.round(b*100)+'점')+bar('T = 두 점수의 평균 · 식사 영역의 10%',T,Math.round(T*100)+'점')}
+ <div class="mwr-sub">V3 저장 계산값 (현재 기기·입력 조건)</div>
+ ${bar('몸잠밥 식사 영역 D (질문 60% + 식사량 30% + 시각 10%)',D,D==null?'<span class="unk">계산 전</span>':Math.round(D*100)+'점')}
+ ${bar('내실천 식사 뒤 걷기 (하루 한 번 25점)',mw==null?null:mw/25,mw==null?'<span class="unk">확인 불가</span>':Math.round(mw)+'점')}
+ ${flags.length?'<div class="mwr-sub mwr-warn">'+flags.join('<br>')+'</div>':''}
+ <div class="mwr-sub">점심 시각은 몸잠밥 v0.48 점수에 쓰이지 않고 식후 걷기 판정에만 쓰입니다. 기상은 생성기의 의도값이며 V3 점수는 수면 기록의 기상 시각을 씁니다.</div>`;
+ draw()}
+const _ra2=renderAll;renderAll=function(){_ra2();mwrRender()};mwrRender();
+}</script>
 </body>
 </html>
