@@ -182,3 +182,20 @@ Date,Path,Title,Event,Session,Browser,System,Referrer,Referrer scheme,Screen siz
 2026-12-05T06:13:28Z,visit/new,처음,1,4319805c2d6f4675-b7d6f8d8b635b736,Chrome 156,macOS 10.15,,o,"2240,0,1",KR
 2026-12-05T06:13:28Z,dwell/one-page,5,1,4319805c2d6f4675-b7d6f8d8b635b736,Chrome 156,macOS 10.15,,o,"2240,0,1",KR
 2026-12-05T06:13:33Z,dwell/one-page,5,1,4319805c2d6f4675-b7d6f8d8b635b736,Chrome 156,macOS 10.15,,o,"2240,0,1",KR
+2026-12-10T08:49:03Z,visit/new,처음,1,69fee63e8dbc4be7-b999f3907356c60f,Chrome 159,Linux ,,o,"1600,0,1",SE
+2026-12-10T08:49:03Z,/one-page,원페이지 요약,0,69fee63e8dbc4be7-b999f3907356c60f,Chrome 159,Linux ,,o,"1600,0,1",SE
+2026-12-10T08:49:08Z,dwell/one-page,5,1,69fee63e8dbc4be7-b999f3907356c60f,Chrome 159,Linux ,,o,"1600,0,1",SE
+2026-12-10T08:50:33Z,/one-page,원페이지 요약,0,21e2f91c55f14e7f-b027b8ab5ef860fe,Chrome 153,Windows 10,,o,"1920,0,1",US-CA
+2026-12-10T08:50:33Z,visit/new,처음,1,21e2f91c55f14e7f-b027b8ab5ef860fe,Chrome 153,Windows 10,,o,"1920,0,1",US-CA
+2026-12-10T08:50:34Z,/one-page,원페이지 요약,0,eb8ea9b506754678-b210df5287a1c28c,Chrome 153,Windows 10,,o,"1920,0,1",US
+2026-12-10T08:50:34Z,visit/new,처음,1,eb8ea9b506754678-b210df5287a1c28c,Chrome 153,Windows 10,,o,"1920,0,1",US
+2026-12-10T08:51:41Z,/one-page,원페이지 요약,0,9607c477b6b145f4-aa174855db92c9e2,Chrome 155,Android 10,,o,"360,0,1",US-CA
+2026-12-10T08:51:41Z,visit/new,처음,1,9607c477b6b145f4-aa174855db92c9e2,Chrome 155,Android 10,,o,"360,0,1",US-CA
+2026-12-10T08:51:54Z,/one-page,원페이지 요약,0,cd0669ddf06d4daa-b57223f249ee82ee,Chrome 104,Windows 10,,o,"1366,0,1",NL
+2026-12-10T08:51:54Z,visit/new,처음,1,cd0669ddf06d4daa-b57223f249ee82ee,Chrome 104,Windows 10,,o,"1366,0,1",NL
+2026-12-10T08:55:35Z,visit/new,처음,1,414fae2b0c2d4e0a-94c25f5edd742c98,Chrome 156,Linux ,,o,"1024,0,1",NL
+2026-12-10T08:55:35Z,/one-page,원페이지 요약,0,414fae2b0c2d4e0a-94c25f5edd742c98,Chrome 156,Linux ,,o,"1024,0,1",NL
+2026-12-10T09:02:08Z,/one-page,원페이지 요약,0,60c6343fc6b2409b-87a35825bee4dfe7,Safari 11.0,iOS 26.3,,o,"390,0,1",CA
+2026-12-10T09:02:08Z,visit/new,처음,1,60c6343fc6b2409b-87a35825bee4dfe7,Safari 11.0,iOS 26.3,,o,"390,0,1",CA
+2026-12-11T05:20:54Z,visit/new,처음,1,14ce54c2fa324669-8c56c7f036bbe6f2,Chrome 45,Windows 7,,o,"800,0,1",NL
+2026-12-11T05:20:54Z,/one-page,원페이지 요약,0,14ce54c2fa324669-8c56c7f036bbe6f2,Chrome 45,Windows 7,,o,"800,0,1",NL
